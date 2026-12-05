@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #e6dfd2;
+  --paper-2: #f4efe6;
+  --ink: #1c1915;
+  --stamp: #9c2f1a;
+  --brass: #8c6d3f;
+  --pine: #1e3329;
+  --line: #cfc6b8;
+  --muted: #5c564c;
+  --on-strong: #f4efe6;
+  --on-pine: #f4efe6;
+  --action: #1c1915;
+  --on-action: #f4efe6;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171a18;
+  --paper-2: #222724;
+  --ink: #f1eee8;
+  --stamp: #ec8068;
+  --brass: #d0ad75;
+  --pine: #294536;
+  --line: #414840;
+  --muted: #b4b5aa;
+  --on-strong: #171a18;
+  --on-pine: #f4efe6;
+  --action: #e6dfd2;
+  --on-action: #171a18;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-stamp: var(--stamp);
+  --color-brass: var(--brass);
+  --color-pine: var(--pine);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-on-strong: var(--on-strong);
+  --color-on-pine: var(--on-pine);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-fraunces);
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-theme="dark"] .theme-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-moon {
+  display: block;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
