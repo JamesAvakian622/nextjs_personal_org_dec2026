@@ -8,14 +8,23 @@ import {
   productBySlug,
   products as seedProducts,
 } from "@/lib/catalog-data";
+import {
+  organizerPageBySlug,
+  organizerPages as seedOrganizerPages,
+  seedAppointments,
+} from "@/lib/organizer-pages";
 import { getDb } from "@/lib/mongodb";
 import type {
+  Appointment,
+  CalendarType,
   CartLine,
   CatalogFilter,
   Category,
   DataSource,
   Order,
   OrderLine,
+  OrganizerPage,
+  PageRelatedNote,
   Product,
   VehicleModel,
 } from "@/lib/types";
@@ -29,18 +38,32 @@ type MemoryUser = {
 type MemoryOrder = Order & { createdAtDate: Date };
 
 const memory = globalThis as typeof globalThis & {
-  _meridianUsers?: Map<string, MemoryUser>;
-  _meridianOrders?: MemoryOrder[];
+  _myPersonalOrganizerUsers?: Map<string, MemoryUser>;
+  _myPersonalOrganizerOrders?: MemoryOrder[];
+  _myPersonalOrganizerAppointments?: Appointment[];
+  _myPersonalOrganizerPageNotes?: Map<string, PageRelatedNote>;
 };
 
 function usersMemory() {
-  memory._meridianUsers ??= new Map();
-  return memory._meridianUsers;
+  memory._myPersonalOrganizerUsers ??= new Map();
+  return memory._myPersonalOrganizerUsers;
 }
 
 function ordersMemory() {
-  memory._meridianOrders ??= [];
-  return memory._meridianOrders;
+  memory._myPersonalOrganizerOrders ??= [];
+  return memory._myPersonalOrganizerOrders;
+}
+
+function appointmentsMemory() {
+  memory._myPersonalOrganizerAppointments ??= seedAppointments.map((item) => ({
+    ...item,
+  }));
+  return memory._myPersonalOrganizerAppointments;
+}
+
+function pageNotesMemory() {
+  memory._myPersonalOrganizerPageNotes ??= new Map();
+  return memory._myPersonalOrganizerPageNotes;
 }
 
 let warned = false;
@@ -190,6 +213,172 @@ export async function getFeaturedProducts(): Promise<Product[]> {
   const products = await getProducts();
   const featured = products.filter((product) => product.featured);
   return (featured.length > 0 ? featured : products).slice(0, 4);
+}
+
+function asOrganizerPage(doc: OrganizerPage): OrganizerPage {
+  return {
+    slug: doc.slug,
+    title: doc.title,
+    pageTitle: doc.pageTitle,
+    clientPrompt: doc.clientPrompt,
+    detail: doc.detail,
+    description: doc.description,
+    categorySlug: doc.categorySlug,
+    order: doc.order,
+  };
+}
+
+function asAppointment(doc: Appointment & { notes?: string }): Appointment {
+  const start = new Date(doc.startAt);
+  const date =
+    doc.date ||
+    `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
+  return {
+    id: doc.id,
+    calendar: doc.calendar,
+    title: doc.title,
+    description: doc.description || doc.notes || "",
+    date,
+    startAt: doc.startAt,
+    endAt: doc.endAt,
+    relatedPageSlug: doc.relatedPageSlug,
+  };
+}
+
+export function buildAppointment(input: {
+  id?: string;
+  calendar: CalendarType;
+  title: string;
+  description: string;
+  date: string;
+  relatedPageSlug?: string;
+}): Appointment {
+  const [year, month, day] = input.date.split("-").map(Number);
+  const start = new Date(year, month - 1, day, 9, 0);
+  const end = new Date(year, month - 1, day, 10, 0);
+  return {
+    id: input.id ?? `appt-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    calendar: input.calendar,
+    title: input.title.trim(),
+    description: input.description.trim(),
+    date: input.date,
+    startAt: start.toISOString(),
+    endAt: end.toISOString(),
+    relatedPageSlug: input.relatedPageSlug || undefined,
+  };
+}
+
+export async function getOrganizerPages(): Promise<OrganizerPage[]> {
+  const db = await database();
+  if (!db) return seedOrganizerPages;
+  const docs = await db
+    .collection<OrganizerPage>("organizerPages")
+    .find({})
+    .sort({ order: 1 })
+    .limit(200)
+    .toArray();
+  return docs.length > 0 ? docs.map(asOrganizerPage) : seedOrganizerPages;
+}
+
+export async function getOrganizerPage(slug: string): Promise<OrganizerPage | null> {
+  const db = await database();
+  if (!db) return organizerPageBySlug(slug) ?? null;
+  const doc = await db.collection<OrganizerPage>("organizerPages").findOne({ slug });
+  if (doc) return asOrganizerPage(doc);
+  const marker = await db
+    .collection("organizerPages")
+    .findOne({}, { projection: { _id: 1 } });
+  if (!marker) return organizerPageBySlug(slug) ?? null;
+  return null;
+}
+
+export async function getAppointments(
+  calendar: CalendarType,
+): Promise<Appointment[]> {
+  const db = await database();
+  if (!db) {
+    return appointmentsMemory()
+      .filter((item) => item.calendar === calendar)
+      .map(asAppointment)
+      .sort((a, b) => a.startAt.localeCompare(b.startAt));
+  }
+  const docs = await db
+    .collection<Appointment>("appointments")
+    .find({ calendar })
+    .sort({ startAt: 1 })
+    .limit(500)
+    .toArray();
+  if (docs.length > 0) return docs.map(asAppointment);
+  return seedAppointments
+    .filter((item) => item.calendar === calendar)
+    .map(asAppointment);
+}
+
+export async function saveAppointment(appointment: Appointment): Promise<Appointment> {
+  const next = asAppointment(appointment);
+  const db = await database();
+  if (!db) {
+    const list = appointmentsMemory();
+    const index = list.findIndex((item) => item.id === next.id);
+    if (index >= 0) list[index] = next;
+    else list.push(next);
+    return next;
+  }
+  await db.collection("appointments").updateOne(
+    { id: next.id },
+    { $set: next },
+    { upsert: true },
+  );
+  return next;
+}
+
+export async function deleteAppointment(id: string): Promise<void> {
+  const db = await database();
+  if (!db) {
+    const list = appointmentsMemory();
+    const index = list.findIndex((item) => item.id === id);
+    if (index >= 0) list.splice(index, 1);
+    return;
+  }
+  await db.collection("appointments").deleteOne({ id });
+}
+
+export async function getPageRelatedNote(
+  pageSlug: string,
+): Promise<PageRelatedNote | null> {
+  const db = await database();
+  if (!db) return pageNotesMemory().get(pageSlug) ?? null;
+  const doc = await db.collection<PageRelatedNote>("pageRelatedNotes").findOne({
+    pageSlug,
+  });
+  if (!doc) return pageNotesMemory().get(pageSlug) ?? null;
+  return {
+    pageSlug: doc.pageSlug,
+    body: doc.body,
+    updatedAt: doc.updatedAt,
+  };
+}
+
+export async function savePageRelatedNote(
+  pageSlug: string,
+  body: string,
+): Promise<PageRelatedNote> {
+  const note: PageRelatedNote = {
+    pageSlug,
+    body: body.slice(0, 20_000),
+    updatedAt: new Date().toISOString(),
+  };
+  const db = await database();
+  if (!db) {
+    pageNotesMemory().set(pageSlug, note);
+    return note;
+  }
+  await db.collection("pageRelatedNotes").updateOne(
+    { pageSlug },
+    { $set: note },
+    { upsert: true },
+  );
+  return note;
 }
 
 function cleanLines(lines: CartLine[]): CartLine[] {

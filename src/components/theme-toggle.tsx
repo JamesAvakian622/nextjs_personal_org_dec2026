@@ -1,6 +1,6 @@
 "use client";
 
-const storageKey = "meridian-theme-v1";
+const storageKey = "My Personal Organizer-theme-v1";
 
 function toggleTheme() {
   const nextTheme =

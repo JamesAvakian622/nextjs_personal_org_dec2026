@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { CategoryGrid } from "@/components/category-grid";
 import { ModelIcons } from "@/components/model-icons";
 import { ProductGrid } from "@/components/product-grid";
-import { models as seedModels } from "@/lib/catalog-data";
-import { getFeaturedProducts, getModels } from "@/lib/store";
+import { categories as seedCategories, models as seedModels } from "@/lib/catalog-data";
+import { getCategories, getFeaturedProducts, getModels } from "@/lib/store";
 
 export default function HomePage() {
   return (
@@ -17,15 +18,22 @@ export default function HomePage() {
               Parts, filed by the vehicle they belong to.
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-8 text-muted">
-              Open the catalog for a line, or choose a model. The grid narrows from the
-              address bar, without a reload.
+              Open a subject from the grid, browse the catalog, or jump to the site map.
             </p>
-            <Link
-              href="/catalog"
-              className="mt-8 inline-block bg-action px-5 py-3 text-sm tracking-[0.16em] text-on-action uppercase"
-            >
-              Browse the case
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/catalog"
+                className="inline-block bg-action px-5 py-3 text-sm tracking-[0.16em] text-on-action uppercase"
+              >
+                Browse the case
+              </Link>
+              <Link
+                href="/sitemap"
+                className="inline-block border border-line px-5 py-3 text-sm tracking-[0.16em] uppercase hover:border-ink"
+              >
+                Site map
+              </Link>
+            </div>
           </div>
           <div className="border border-line bg-pine px-6 py-8 text-on-pine">
             <p className="text-xs tracking-[0.18em] uppercase text-on-pine/70">Four lines</p>
@@ -38,6 +46,22 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-7xl px-6 py-12">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs tracking-[0.18em] text-stamp uppercase">Subjects</p>
+              <h2 className="mt-2 font-display text-3xl">Open a section</h2>
+            </div>
+            <p className="text-sm text-muted">2 × 3 grid · six subject buttons</p>
+          </div>
+          <Suspense fallback={<CategoryGrid categories={seedCategories} />}>
+            <HomeCategories />
+          </Suspense>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-6 py-12">
         <div className="mb-5 flex items-end justify-between gap-4">
           <h2 className="font-display text-3xl">Choose a model</h2>
@@ -57,6 +81,11 @@ export default function HomePage() {
       </section>
     </div>
   );
+}
+
+async function HomeCategories() {
+  const categories = await getCategories();
+  return <CategoryGrid categories={categories} />;
 }
 
 async function HomeModels() {

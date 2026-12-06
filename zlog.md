@@ -9,7 +9,7 @@ I created that as a Next.js tailwindcss base website.
 
 # npm install posthog-js @posthog/react
 
-- Replace all Meridian references with My Personal Organizer
+- Replace all My Personal Organizer references with My Personal Organizer
 - Update all metadata, JSON-LD structured data, and branding
 - Create 24 sections in 6 categories (My Organizer, My Cars, My Real Estate, My YouTube, Professionals, Seasons)
 - Add 6 models per section (144 total models)
@@ -34,3 +34,9 @@ My Real Estate - Property Portfolio, Listings, Documents, Inspections
 My YouTube - Channel Dashboard, Video Analytics, Content Calendar, Subscribers
 Professionals - Doctors, Dentists, and the rest
 Seasons - Spring Collection, Summer Collection, Fall Collection, Winter Collection
+
+Dec 6
+-My Design choices, personally, created titles to menus and pages
+Account for slug info across the project. On all these pages add a month showing annual calendar button to it per page of information, provide calendar appointments by two separate Home and Business calendars, 
+-Seeded MongoDB database for storage.
+-Calendars need database stored notes and information, text prompt for Title, Description and Date per day on calendar reference to Appoints field to the right side column. We need related text storage and display per page of related data text to store by client addressable window for page display.

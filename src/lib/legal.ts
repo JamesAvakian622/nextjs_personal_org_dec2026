@@ -9,7 +9,7 @@ export const legalDocuments: LegalDocument[] = [
   {
     slug: "privacy",
     title: "Privacy Policy",
-    description: "How Meridian handles account, cart, and order information.",
+    description: "How My Personal Organizer handles account, cart, and order information.",
     sections: [
       {
         heading: "Information used by the store",
@@ -32,11 +32,11 @@ export const legalDocuments: LegalDocument[] = [
   {
     slug: "terms",
     title: "Terms of Service",
-    description: "Terms for browsing and using the Meridian storefront.",
+    description: "Terms for browsing and using the My Personal Organizer storefront.",
     sections: [
       {
         heading: "Storefront status",
-        body: "This Meridian project is a catalog and storefront demonstration. It does not collect payment or confirm a paid purchase. Do not treat an order placed through this demonstration as a completed commercial transaction.",
+        body: "This My Personal Organizer project is a catalog and storefront demonstration. It does not collect payment or confirm a paid purchase. Do not treat an order placed through this demonstration as a completed commercial transaction.",
       },
       {
         heading: "Catalog information",
@@ -55,7 +55,7 @@ export const legalDocuments: LegalDocument[] = [
   {
     slug: "shipping",
     title: "Shipping Policy",
-    description: "Shipping information for Meridian catalog orders.",
+    description: "Shipping information for My Personal Organizer catalog orders.",
     sections: [
       {
         heading: "Demonstration project",
@@ -70,7 +70,7 @@ export const legalDocuments: LegalDocument[] = [
   {
     slug: "returns",
     title: "Returns Policy",
-    description: "Return and refund information for Meridian orders.",
+    description: "Return and refund information for My Personal Organizer orders.",
     sections: [
       {
         heading: "Demonstration project",
@@ -93,7 +93,7 @@ export const legalDocuments: LegalDocument[] = [
       },
       {
         heading: "Theme preference",
-        body: "The site stores your selected light or dark theme in local storage under the key meridian-theme-v1. You can remove this value through your browser storage settings; the site will then use its light theme by default.",
+        body: "The site stores your selected light or dark theme in local storage under the key My Personal Organizer-theme-v1. You can remove this value through your browser storage settings; the site will then use its light theme by default.",
       },
       {
         heading: "Analytics and advertising",

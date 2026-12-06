@@ -4,7 +4,7 @@ import { CartView } from "@/components/cart-view";
 
 export const metadata = {
   title: "Cart",
-  description: "Review items in your Meridian cart.",
+  description: "Review items in your My Personal Organizer cart.",
   alternates: { canonical: "/cart" },
   robots: { index: false, follow: false },
 };

@@ -4,7 +4,7 @@ import { getSkills } from "@/lib/skills";
 
 export const metadata = {
   title: "Skills",
-  description: "Technologies and skills represented in the Meridian storefront project.",
+  description: "Technologies and skills represented in the My Personal Organizer storefront project.",
   alternates: { canonical: "/skills" },
 };
 

@@ -30,7 +30,7 @@ export default async function LegalPage({
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-12">
-      <p className="text-xs tracking-[0.18em] text-stamp uppercase">Meridian policies</p>
+      <p className="text-xs tracking-[0.18em] text-stamp uppercase">My Personal Organizer policies</p>
       <h1 className="mt-3 font-display text-5xl">{document.title}</h1>
       <p className="mt-4 text-muted">{document.description}</p>
       <p className="mt-6 border border-line bg-paper-2 p-4 text-sm leading-6 text-muted">

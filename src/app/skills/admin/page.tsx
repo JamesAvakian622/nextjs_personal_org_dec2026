@@ -6,7 +6,7 @@ import { getSkillsForAdmin } from "@/lib/skills";
 
 export const metadata = {
   title: "Manage skills",
-  description: "Administrator tools for the Meridian skills page.",
+  description: "Administrator tools for the My Personal Organizer skills page.",
   robots: { index: false, follow: false },
 };
 

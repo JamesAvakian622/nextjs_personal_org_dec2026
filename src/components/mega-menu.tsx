@@ -29,28 +29,19 @@ export function MegaMenu({
             </Link>
             <p className="mt-1 text-xs leading-5 text-muted">{category.blurb}</p>
             <ul className="mt-4 space-y-3">
-              {category.subcategories.map((subcategory) => {
-                const active =
-                  filter.category === category.slug &&
-                  filter.subcategory === subcategory.slug;
-                return (
+              {category.subcategories.map((subcategory) => (
                   <li key={subcategory.slug}>
                     <Link
-                      href={catalogHref({
-                        category: category.slug,
-                        subcategory: subcategory.slug,
-                        model: filter.model,
-                      })}
+                      href={`/topics/${subcategory.slug}`}
                       prefetch={true}
                       onClick={onNavigate}
-                      className={`block text-sm ${active ? "text-stamp" : "text-ink"}`}
+                      className="block text-sm text-ink"
                     >
                       <span className="block">{subcategory.name}</span>
                       <span className="block text-xs text-muted">{subcategory.description}</span>
                     </Link>
                   </li>
-                );
-              })}
+                ))}
             </ul>
             <Link
               href={`/products/${category.featured.productSlug}`}

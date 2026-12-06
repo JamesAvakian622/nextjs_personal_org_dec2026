@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from "node:fs";
 
 import { categories, models, products } from "../src/lib/catalog-data";
+import { organizerPages, seedAppointments } from "../src/lib/organizer-pages";
 import { getDb } from "../src/lib/mongodb";
 
 function loadEnvFile(filename: string) {
@@ -49,9 +50,27 @@ async function main() {
       },
     })),
   );
+  await db.collection("organizerPages").bulkWrite(
+    organizerPages.map((page) => ({
+      updateOne: {
+        filter: { slug: page.slug },
+        update: { $set: page },
+        upsert: true,
+      },
+    })),
+  );
+  await db.collection("appointments").bulkWrite(
+    seedAppointments.map((appointment) => ({
+      replaceOne: {
+        filter: { id: appointment.id },
+        replacement: appointment,
+        upsert: true,
+      },
+    })),
+  );
 
   console.log(
-    `Seeded ${categories.length} categories, ${models.length} models, and ${products.length} products.`,
+    `Seeded ${categories.length} categories, ${models.length} models, ${products.length} products, ${organizerPages.length} organizer pages, and ${seedAppointments.length} appointments.`,
   );
 }
 

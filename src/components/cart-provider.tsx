@@ -14,7 +14,7 @@ import {
 
 import { getCartAction, saveCartAction } from "@/actions/commerce";
 
-const storageKey = "meridian-cart";
+const storageKey = "My Personal Organizer-cart";
 
 export type CartItem = {
   slug: string;

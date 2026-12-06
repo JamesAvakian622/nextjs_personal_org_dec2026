@@ -23,7 +23,7 @@ const options = {
 };
 
 const globalForMongo = globalThis as typeof globalThis & {
-  _meridianClientPromise?: Promise<MongoClient>;
+  _myPersonalOrganizerClientPromise?: Promise<MongoClient>;
 };
 
 const numberType = ["int", "long", "double", "number"] as const;
@@ -250,6 +250,67 @@ const skillValidator: Document = {
   },
 };
 
+const organizerPageValidator: Document = {
+  $jsonSchema: {
+    bsonType: "object",
+    required: [
+      "slug",
+      "title",
+      "pageTitle",
+      "clientPrompt",
+      "detail",
+      "description",
+      "categorySlug",
+      "order",
+    ],
+    additionalProperties: false,
+    properties: {
+      _id: {},
+      slug: { bsonType: "string" },
+      title: { bsonType: "string" },
+      pageTitle: { bsonType: "string" },
+      clientPrompt: { bsonType: "string" },
+      detail: { bsonType: "string" },
+      description: { bsonType: "string" },
+      categorySlug: { bsonType: "string" },
+      order: { bsonType: [...numberType] },
+    },
+  },
+};
+
+const appointmentValidator: Document = {
+  $jsonSchema: {
+    bsonType: "object",
+    required: ["id", "calendar", "title", "description", "date", "startAt", "endAt"],
+    additionalProperties: false,
+    properties: {
+      _id: {},
+      id: { bsonType: "string" },
+      calendar: { enum: ["home", "business"] },
+      title: { bsonType: "string" },
+      description: { bsonType: "string" },
+      date: { bsonType: "string" },
+      startAt: { bsonType: "string" },
+      endAt: { bsonType: "string" },
+      relatedPageSlug: { bsonType: ["string", "null"] },
+    },
+  },
+};
+
+const pageRelatedNoteValidator: Document = {
+  $jsonSchema: {
+    bsonType: "object",
+    required: ["pageSlug", "body", "updatedAt"],
+    additionalProperties: false,
+    properties: {
+      _id: {},
+      pageSlug: { bsonType: "string" },
+      body: { bsonType: "string" },
+      updatedAt: { bsonType: "string" },
+    },
+  },
+};
+
 function isNamespaceExists(error: unknown) {
   return (
     typeof error === "object" &&
@@ -272,6 +333,14 @@ async function ensureCollection(
     });
   } catch (error) {
     if (!isNamespaceExists(error)) throw error;
+    await db
+      .command({
+        collMod: name,
+        validator,
+        validationLevel: "strict",
+        validationAction: "error",
+      })
+      .catch(() => undefined);
   }
 }
 
@@ -284,6 +353,9 @@ async function ensureSchema(db: Db) {
   await ensureCollection(db, "users", userValidator);
   await ensureCollection(db, "orders", orderValidator);
   await ensureCollection(db, "skills", skillValidator);
+  await ensureCollection(db, "organizerPages", organizerPageValidator);
+  await ensureCollection(db, "appointments", appointmentValidator);
+  await ensureCollection(db, "pageRelatedNotes", pageRelatedNoteValidator);
 
   await db.collection("products").createIndex({ slug: 1 }, { unique: true });
   await db
@@ -295,22 +367,29 @@ async function ensureSchema(db: Db) {
   await db.collection("users").createIndex({ clerkUserId: 1 }, { unique: true });
   await db.collection("orders").createIndex({ userId: 1, createdAt: -1 });
   await db.collection("skills").createIndex({ slug: 1 }, { unique: true });
+  await db.collection("organizerPages").createIndex({ slug: 1 }, { unique: true });
+  await db.collection("organizerPages").createIndex({ categorySlug: 1, order: 1 });
+  await db.collection("appointments").createIndex({ id: 1 }, { unique: true });
+  await db.collection("appointments").createIndex({ calendar: 1, startAt: 1 });
+  await db.collection("appointments").createIndex({ calendar: 1, date: 1 });
+  await db.collection("appointments").createIndex({ relatedPageSlug: 1 });
+  await db.collection("pageRelatedNotes").createIndex({ pageSlug: 1 }, { unique: true });
 }
 
 export async function getDb(): Promise<Db | null> {
   const uri = process.env.MONGODB_URI;
   if (!uri) return null;
 
-  if (!globalForMongo._meridianClientPromise) {
+  if (!globalForMongo._myPersonalOrganizerClientPromise) {
     const client = new MongoClient(uri, options);
-    globalForMongo._meridianClientPromise = client.connect().catch((error: unknown) => {
-      globalForMongo._meridianClientPromise = undefined;
+    globalForMongo._myPersonalOrganizerClientPromise = client.connect().catch((error: unknown) => {
+      globalForMongo._myPersonalOrganizerClientPromise = undefined;
       throw error;
     });
   }
 
-  const client = await globalForMongo._meridianClientPromise;
-  const db = client.db(process.env.MONGODB_DB ?? "meridian");
+  const client = await globalForMongo._myPersonalOrganizerClientPromise;
+  const db = client.db(process.env.MONGODB_DB ?? "my_personal_organizer");
 
   if (!indexesReady) {
     indexesReady = ensureSchema(db).catch((error: unknown) => {

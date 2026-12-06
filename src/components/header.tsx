@@ -32,7 +32,7 @@ export function Header({
     <header className="sticky top-0 z-40 border-b border-line bg-paper">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-6">
         <Link href="/" className="font-display text-2xl tracking-tight" onClick={() => setOpen(false)}>
-          Meridian
+          My Personal Organizer
         </Link>
         <button
           type="button"
@@ -52,8 +52,22 @@ export function Header({
         <Link href="/skills" className="hidden text-sm text-muted md:inline" onClick={() => setOpen(false)}>
           Skills
         </Link>
+        <Link
+          href="/sitemap"
+          className="hidden text-sm text-muted lg:inline"
+          onClick={() => setOpen(false)}
+        >
+          Site map
+        </Link>
         <div className="ml-auto flex items-center gap-4">
           <ThemeToggle />
+          <Link
+            href="/calendar/home"
+            className="border border-line px-3 py-1.5 text-sm tracking-[0.14em] uppercase hover:border-ink"
+            onClick={() => setOpen(false)}
+          >
+            Calendar
+          </Link>
           <Link href="/cart" className="text-sm tracking-[0.14em] uppercase" onClick={() => setOpen(false)}>
             Cart {count > 0 ? count : ""}
           </Link>

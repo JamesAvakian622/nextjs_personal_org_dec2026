@@ -98,4 +98,34 @@ export type Skill = {
   description: string;
 };
 
+export type OrganizerPage = {
+  slug: string;
+  title: string;
+  pageTitle: string;
+  clientPrompt: string;
+  detail: string;
+  description: string;
+  categorySlug: string;
+  order: number;
+};
+
+export type CalendarType = "home" | "business";
+
+export type Appointment = {
+  id: string;
+  calendar: CalendarType;
+  title: string;
+  description: string;
+  date: string;
+  startAt: string;
+  endAt: string;
+  relatedPageSlug?: string;
+};
+
+export type PageRelatedNote = {
+  pageSlug: string;
+  body: string;
+  updatedAt: string;
+};
+
 export type DataSource = "mongodb" | "seed";

@@ -56,19 +56,54 @@ function specs(rows: Spec[]): Spec[] {
 export const categories: Category[] = [
   {
     slug: "braking",
-    name: "Braking",
-    blurb: "Calipers and compounds matched to mass and tire.",
+    name: "My Organizer",
+    blurb: "Personal information and data.",
     order: 1,
     subcategories: [
       {
-        slug: "calipers",
-        name: "Calipers",
-        description: "Monoblock and opposed-piston",
+        slug: "expenses-and-incomes",
+        name: "Expenses and Incomes",
+        description: "Expenses and incomes for the month.",
       },
       {
-        slug: "pads",
-        name: "Pads",
-        description: "Street, heat, and dust",
+        slug: "to-do-list",
+        name: "To-Do List",
+        description: "Things I need to do.",
+      },
+      {
+        slug: "notes",
+        name: "Notes",
+        description: "Notes and reminders.",
+      },
+      {
+        slug: "shopping-list",
+        name: "Shopping List",
+        description: "Items I need to buy.",
+      },
+      {
+        slug: "contacts",
+        name: "Contacts",
+        description: "Contacts and addresses.",
+      },
+      {
+        slug: "recipes",
+        name: "Recipes",
+        description: "Recipes and cooking instructions.",
+      },
+      {
+        slug: "movies",
+        name: "Movies",
+        description: "Movies and TV shows I like to watch.",
+      },
+      {
+        slug: "cars-and-motorcycles",
+        name: "Cars and Motorcycles",
+        description: "Cars and motorcycles I like to drive and ride.",
+      },
+      {
+        slug: "plans",
+        name: "Plans",
+        description: "Plans and instructions for building and repairing vehicles.",
       },
     ],
     featured: {
@@ -79,19 +114,54 @@ export const categories: Category[] = [
   },
   {
     slug: "wheels",
-    name: "Wheels",
-    blurb: "Forged road wheels and beadlock rings.",
+    name: "My Inventory",
+    blurb: "Items in my inventory.",
     order: 2,
     subcategories: [
       {
-        slug: "forged",
-        name: "Forged",
-        description: "Flow-formed centers",
+        slug: "youtube-videos",
+        name: "YouTube Videos",
+        description: "Videos I like to watch on YouTube.",
       },
       {
-        slug: "beadlock",
-        name: "Beadlock",
-        description: "Low-pressure trail",
+        slug: "instagram-posts",
+        name: "Instagram Posts",
+        description: "Posts I like to see on Instagram.",
+      },
+      {
+        slug: "tiktok-videos",
+        name: "TikTok Videos",
+        description: "Videos I like to watch on TikTok.",
+      },
+      {
+        slug: "facebook-posts",
+        name: "Facebook Posts",
+        description: "Posts I like to see on Facebook.",
+      },
+      {
+        slug: "twitter-posts",
+        name: "Twitter Posts",
+        description: "Posts I like to see on Twitter.",
+      },
+      {
+        slug: "linkedin-posts",
+        name: "LinkedIn Posts",
+        description: "Posts I like to see on LinkedIn.",
+      },
+      {
+        slug: "pinterest-posts",
+        name: "Pinterest Posts",
+        description: "Posts I like to see on Pinterest.",
+      },
+      {
+        slug: "reddit-posts",
+        name: "Reddit Posts",
+        description: "Posts I like to see on Reddit.",
+      },
+      {
+        slug: "snapchat-posts",
+        name: "Snapchat Posts",
+        description: "Posts I like to see on Snapchat.",
       },
     ],
     featured: {
@@ -101,20 +171,50 @@ export const categories: Category[] = [
     },
   },
   {
-    slug: "suspension",
-    name: "Suspension",
-    blurb: "Dampers and springs for the four lines.",
+    slug: "professional",
+    name: "Professionals",
+    blurb: "Professionals and their projects.",
     order: 3,
     subcategories: [
       {
-        slug: "dampers",
-        name: "Dampers",
-        description: "Remote and in-body",
+        slug: "lawyers",
+        name: "Lawyers",
+        description: "Lawyers and their clients.",
       },
       {
-        slug: "springs",
-        name: "Springs",
-        description: "Coil and air",
+        slug: "doctors",
+        name: "Doctors",
+        description: "Doctors and their clients.",
+      },
+      {
+        slug: "accountants",
+        name: "Accountants",
+        description: "Accountants and their clients.",
+      },
+      {
+        slug: "dentists",
+        name: "Dentists",
+        description: "Dentists and their clients.",
+      },
+      {
+        slug: "home-health-care-providers",
+        name: "Home Health Care Providers",
+        description: "Home health care providers and their clients.",
+      },
+      {
+        slug: "nurses",
+        name: "Nurses",
+        description: "Nurses and their patients.",
+      },
+      {
+        slug: "home-repairs",
+        name: "Home Repairs",
+        description: "Home repairers and their projects.",
+      },
+      {
+        slug: "plumbers",
+        name: "Plumbers",
+        description: "Plumbers and their projects.",
       },
     ],
     featured: {
@@ -125,19 +225,49 @@ export const categories: Category[] = [
   },
   {
     slug: "lighting",
-    name: "Lighting",
-    blurb: "Projectors and bars with a filed beam pattern.",
+    name: "My Home",
+    blurb: "Items in my home.",
     order: 4,
     subcategories: [
       {
-        slug: "projectors",
-        name: "Projectors",
-        description: "Low and high cutoffs",
+        slug: "vacation-plans",
+        name: "Vacation Plans",
+        description: "Plans and instructions for vacations.",
       },
       {
-        slug: "bars",
-        name: "Bars",
-        description: "Distance and flood",
+        slug: "home-improvement-plans",
+        name: "Home Improvement Plans",
+        description: "Plans and instructions for home improvement projects.",
+      },
+      {
+        slug: "gardening-plans",
+        name: "Gardening Plans",
+        description: "Plans and instructions for gardening projects.",
+      },
+      {
+        slug: "real-estate-plans",
+        name: "Real Estate Plans",
+        description: "Plans and instructions for real estate projects.",
+      },
+      {
+        slug: "clothes",
+        name: "Clothes",
+        description: "Clothes and accessories I like to wear.",
+      },
+      {
+        slug: "children",
+        name: "Children",
+        description: "Children and their activities.",
+      },
+      {
+        slug: "pets",
+        name: "Pets",
+        description: "Pets and their owners.",
+      },
+      {
+        slug: "markets",
+        name: "Markets",
+        description: "Markets and their products.",
       },
     ],
     featured: {
@@ -148,19 +278,19 @@ export const categories: Category[] = [
   },
   {
     slug: "cabin",
-    name: "Cabin",
-    blurb: "Seats and trim that stay put under load.",
+    name: "Music and Images",
+    blurb: "Music and images that I like to listen to and look at.",
     order: 5,
     subcategories: [
       {
-        slug: "seating",
-        name: "Seating",
-        description: "Bolsters and rails",
+        slug: "music",
+        name: "Music",
+        description: "Music I like to listen to.",
       },
       {
-        slug: "trim",
-        name: "Trim",
-        description: "Wraps and caps",
+        slug: "images",
+        name: "Images",
+        description: "Images I like to look at.",
       },
     ],
     featured: {
@@ -171,19 +301,39 @@ export const categories: Category[] = [
   },
   {
     slug: "exhaust",
-    name: "Exhaust",
-    blurb: "Headers and mufflers with a published note.",
+    name: "Seasonal",
+    blurb: "Items I like to do in different seasons of the year.",
     order: 6,
     subcategories: [
       {
-        slug: "headers",
-        name: "Headers",
-        description: "Equal length primaries",
+        slug: "anniversaries",
+        name: "Anniversaries",
+        description: "Anniversaries and other holidays.",
       },
       {
-        slug: "mufflers",
-        name: "Mufflers",
-        description: "Touring and bypass",
+        slug: "christmas-parties",
+        name: "Christmas Parties",
+        description: "Christmas parties and other holidays.",
+      },
+      {
+        slug: "halloween-parties",
+        name: "Halloween Parties",
+        description: "Halloween parties and other holidays.",
+      },
+      {
+        slug: "new-years-parties",
+        name: "New Year's Parties",
+        description: "New Year's parties and other holidays.",
+      },
+      {
+        slug: "valentines-day-parties",
+        name: "Valentine's Day Parties",
+        description: "Valentine's Day parties and other holidays.",
+      },
+      {
+        slug: "thanksgiving-parties",
+        name: "Thanksgiving Parties",
+        description: "Thanksgiving parties and other holidays.",
       },
     ],
     featured: {
@@ -386,7 +536,7 @@ export const products: Product[] = [
     slug: "beacon-projector",
     title: "Beacon projector pair",
     summary:
-      "A low-beam cutoff that works on every Meridian line. The shield is filed, not a sticker, so the step stays sharp.",
+      "A low-beam cutoff that works on every My Personal Organizer line. The shield is filed, not a sticker, so the step stays sharp.",
     price: 56000,
     categorySlug: "lighting",
     subcategorySlug: "projectors",
