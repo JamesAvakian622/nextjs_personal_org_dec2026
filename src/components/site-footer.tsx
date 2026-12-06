@@ -20,13 +20,13 @@ export async function SiteFooter() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="font-display text-2xl tracking-tight">
-              My Personal Organizer
+              Meridian
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-6 text-muted">
               Parts, filed by the vehicle they belong to.
             </p>
             <p className="mt-6 text-xs text-muted">
-              © {new Date().getFullYear()} My Personal Organizer. All rights reserved.
+              © {new Date().getFullYear()} Meridian. All rights reserved.
             </p>
           </div>
 

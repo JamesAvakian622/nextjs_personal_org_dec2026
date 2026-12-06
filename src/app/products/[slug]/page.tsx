@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { AddToCart } from "@/components/add-to-cart";
 import { ImageAccordion } from "@/components/image-accordion";
-import { products as seedProducts, categoryBySlug, subcategoryBySlug, modelBySlug } from "@/lib/catalog-data";
+import { products as seedProducts, categoryBySlug, modelBySlug } from "@/lib/catalog-data";
 import { catalogHref } from "@/lib/href";
 import { formatMoney, stockLabel } from "@/lib/money";
 import { getSiteUrl } from "@/lib/site";
@@ -42,8 +42,6 @@ async function ProductDetail({
   if (!product) notFound();
 
   const category = categoryBySlug(product.categorySlug);
-  const subcategory = subcategoryBySlug(product.categorySlug, product.subcategorySlug);
-  
   const productStructuredData = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -51,64 +49,16 @@ async function ProductDetail({
     description: product.summary,
     sku: product.slug,
     category: category?.name,
-    brand: {
-      "@type": "Brand",
-      name: "My Personal Organizer"
-    },
     offers: {
       "@type": "Offer",
       priceCurrency: "USD",
-      price: (product.price / 100).toFixed(2),
+      price: product.price,
       availability:
         product.stock > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
       url: new URL(`/products/${product.slug}`, getSiteUrl()).toString(),
-      seller: {
-        "@type": "Organization",
-        name: "My Personal Organizer"
-      }
     },
-  };
-
-  const breadcrumbStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: getSiteUrl().toString()
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Catalog",
-        item: new URL("/catalog", getSiteUrl()).toString()
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: category?.name || "Category",
-        item: new URL(catalogHref({ category: product.categorySlug }), getSiteUrl()).toString()
-      },
-      ...(subcategory ? [{
-        "@type": "ListItem",
-        position: 4,
-        name: subcategory.name,
-        item: new URL(catalogHref({ 
-          category: product.categorySlug,
-          subcategory: product.subcategorySlug 
-        }), getSiteUrl()).toString()
-      }] : []),
-      {
-        "@type": "ListItem",
-        position: subcategory ? 5 : 4,
-        name: product.title,
-        item: new URL(`/products/${product.slug}`, getSiteUrl()).toString()
-      }
-    ]
   };
 
   return (
@@ -117,12 +67,6 @@ async function ProductDetail({
       type="application/ld+json"
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(productStructuredData).replace(/</g, "\\u003c"),
-      }}
-    />
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(breadcrumbStructuredData).replace(/</g, "\\u003c"),
       }}
     />
     <div className="mx-auto max-w-7xl px-6 py-10">

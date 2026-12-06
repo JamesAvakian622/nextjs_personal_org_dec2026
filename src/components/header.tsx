@@ -27,14 +27,12 @@ export function Header({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  
-  {/* My Personal Organizer personally created subcategories are the titles      */}
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-6">
         <Link href="/" className="font-display text-2xl tracking-tight" onClick={() => setOpen(false)}>
-          My Personal Organizer
+          Meridian
         </Link>
         <button
           type="button"
@@ -42,7 +40,7 @@ export function Header({
           onClick={() => setOpen((value) => !value)}
           className="text-sm tracking-[0.16em] uppercase"
         >
-          Sections
+          Catalog
         </button>
         <Link
           href={catalogHref(filter)}

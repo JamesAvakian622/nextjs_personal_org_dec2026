@@ -7,7 +7,7 @@ import { listOrders } from "@/lib/store";
 
 export const metadata = {
   title: "Orders",
-  description: "View your My Personal Organizer order history.",
+  description: "View your Meridian order history.",
   alternates: { canonical: "/account/orders" },
   robots: { index: false, follow: false },
 };

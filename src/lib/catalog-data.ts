@@ -53,56 +53,17 @@ function specs(rows: Spec[]): Spec[] {
   return rows;
 }
 
-
-{/* My Personal Organizer and the subcategories are the titles of the sections in the organizer, personally crreated. */}
-
-
 export const categories: Category[] = [
   {
-    slug: "organizer",
-    name: "My Organizer",
-    blurb: "Birthday cake and gift cards.",
+    slug: "braking",
+    name: "Braking",
+    blurb: "Calipers and compounds matched to mass and tire.",
     order: 1,
     subcategories: [
       {
-        slug: "My Music",
-        name: "My Music",
-        description: "Guitar lessions",
-      },
-      {
-        slug: "My Playlist",
-        name: "My Playlist",
-        description: "Favorite songs",
-      },
-      {
-        slug: "My Photos",
-        name: "My Photos",
-        description: "Favorite photos",
-      },
-      {
-        slug: "My Recipes",
-        name: "My Recipes",
-        description: "Favorite recipes",
-      },
-      {
-        slug: "My Movies",
-        name: "My Movies",
-        description: "Favorite movies and TV shows",
-      },
-      {
-        slug: "My Reading",
-        name: "My Reading",
-        description: "Favorite books and articles",
-      },
-      {
-        slug: "My Games",
-        name: "My Games",
-        description: "Favorite games and apps",
-      },
-      {
         slug: "calipers",
-        name: "My To-Do List",
-        description: "Tasks and projects",
+        name: "Calipers",
+        description: "Monoblock and opposed-piston",
       },
       {
         slug: "pads",
@@ -116,47 +77,22 @@ export const categories: Category[] = [
       productSlug: "halcyon-monoblock",
     },
   },
-
-  
   {
-    slug: "cars",
-    name: "My Cars",
-    blurb: "My cars is a 2005 Honda Accord. It's a daily driver and I use it to commute to work.",
+    slug: "wheels",
+    name: "Wheels",
+    blurb: "Forged road wheels and beadlock rings.",
     order: 2,
     subcategories: [
       {
-        slug: "corvette",
-        name: "Corvette",
-        description: "My Corvette is a 2005 Corvette. It's a daily driver and I use it to commute to work.",
+        slug: "forged",
+        name: "Forged",
+        description: "Flow-formed centers",
       },
       {
-        slug: "escalade",
-        name: "Escalade",
-        description: "My Escalade is a 2005 Escalade. It's a daily driver and I use it to commute to work.",
+        slug: "beadlock",
+        name: "Beadlock",
+        description: "Low-pressure trail",
       },
-      {
-        slug: "honda",
-        name: "Honda",
-        description: "My Honda is a 2005 Honda Accord. It's a daily driver and I use it to commute to work.",
-      },
-      {
-        slug: "trucks",
-        name: "Truck ",
-        description: "My Malibu is a 2005 Malibu. It's a daily driver and I use it to commute to work.",
-      },
-      {
-        slug: "service",
-        name: "Service and Repairs",
-        description: "My Malibu is a 2005 Malibu. It's a daily driver and I use it to commute to work.",
-      },
-      {
-        slug: "dealers",
-        name: "Dealers",
-        description: "My Malibu is a 2005 Malibu. It's a daily driver and I use it to commute to work.",
-      },
-
-
-
     ],
     featured: {
       kicker: "Coupe fitment",
@@ -166,53 +102,41 @@ export const categories: Category[] = [
   },
   {
     slug: "suspension",
-    name: "My Real Estate",
+    name: "Suspension",
     blurb: "Dampers and springs for the four lines.",
     order: 3,
     subcategories: [
       {
         slug: "dampers",
-        name: "Here, Tarzana",
+        name: "Dampers",
         description: "Remote and in-body",
       },
       {
         slug: "springs",
-        name: "Malibu",
+        name: "Springs",
         description: "Coil and air",
       },
-      {
-        slug: "dampers",
-        name: "Laguna Beach",
-        description: "Remote and in-body",
-      },
-      {
-        slug: "springs",
-        name: "Canyon Country",
-        description: "Coil and air",
-      },
-
-      
     ],
     featured: {
       kicker: "Ridge travel",
-      title: "Huntington Beach",
+      title: "Field coil damper",
       productSlug: "field-coil-damper",
     },
   },
   {
     slug: "lighting",
-    name: "My YouTube",
-    blurb: "My favorite YouTube channels and playlists.",
+    name: "Lighting",
+    blurb: "Projectors and bars with a filed beam pattern.",
     order: 4,
     subcategories: [
       {
         slug: "projectors",
-        name: "My Favorite Channels",
+        name: "Projectors",
         description: "Low and high cutoffs",
       },
       {
         slug: "bars",
-        name: "My Favorite Playlists",
+        name: "Bars",
         description: "Distance and flood",
       },
     ],
@@ -224,48 +148,20 @@ export const categories: Category[] = [
   },
   {
     slug: "cabin",
-    name: "Professionals",
-    blurb: "My doctors, lawyers, and accountants.",
+    name: "Cabin",
+    blurb: "Seats and trim that stay put under load.",
     order: 5,
     subcategories: [
       {
-        slug: "doctors",
-        name: "My Doctors",
-        description: "My doctors are the best in the business.",
+        slug: "seating",
+        name: "Seating",
+        description: "Bolsters and rails",
       },
       {
-        slug: "lawyers",
-        name: "My Lawyers",
-        description: "My lawyers are the best in the business.",
+        slug: "trim",
+        name: "Trim",
+        description: "Wraps and caps",
       },
-      {
-        slug: "accountants",
-        name: "My Accountants",
-        description: "My lawyers are the best in the business.",
-      },
-      {
-        slug: "dentists",
-        name: "My Dentists",
-        description: "My dentists are the best in the business.",
-      },
-      {
-        slug: "insurance",
-        name: "My Insurance",
-        description: "My insurance is the best in the business.",
-      },
-      {
-        slug: "plumbers",
-        name: "My Plumbers",
-        description: "My plumbers are the best in the business.",
-      },
-      {
-        slug: "electricians",
-        name: "My Electricians",
-        description: "My plumbers are the best in the business.",
-      },
-
-
-
     ],
     featured: {
       kicker: "Track cabin",
@@ -275,53 +171,20 @@ export const categories: Category[] = [
   },
   {
     slug: "exhaust",
-    name: "Seasons",
+    name: "Exhaust",
     blurb: "Headers and mufflers with a published note.",
     order: 6,
     subcategories: [
       {
-        slug: "anniversaries",
-        name: "Anniversaries",
+        slug: "headers",
+        name: "Headers",
         description: "Equal length primaries",
       },
       {
-        slug: "birthdays",
-        name: "Birthdays",
+        slug: "mufflers",
+        name: "Mufflers",
         description: "Touring and bypass",
       },
-      {
-        slug: "holidays",
-        name: "Holidays",
-        description: "Equal length primaries",
-      },
-        {
-          slug: "memorials",
-          name: "Memorials",
-          description: "Touring and bypass",
-        },
-        {
-          slug: "holidays",
-          name: "Holidays",
-          description: "Equal length primaries",
-        },
-        {
-          slug: "thanksgivings",
-          name: "Thanksgiving",
-          description: "Equal length primaries",
-        },
-            {
-              slug: "christmases",
-              name: "Christmas",
-              description: "Touring and bypass",
-            },
-            {
-              slug: "easter",
-              name: "Easter",
-              description: "Touring and bypass",
-            },
-
-
-
     ],
     featured: {
       kicker: "Coupe heat",
@@ -523,7 +386,7 @@ export const products: Product[] = [
     slug: "beacon-projector",
     title: "Beacon projector pair",
     summary:
-      "A low-beam cutoff that works on every My Personal Organizer line. The shield is filed, not a sticker, so the step stays sharp.",
+      "A low-beam cutoff that works on every Meridian line. The shield is filed, not a sticker, so the step stays sharp.",
     price: 56000,
     categorySlug: "lighting",
     subcategorySlug: "projectors",

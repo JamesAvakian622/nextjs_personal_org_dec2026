@@ -23,22 +23,22 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: {
-    default: "My Personal Organizer",
-    template: "%s · My Personal Organizer",
+    default: "Meridian",
+    template: "%s · Meridian",
   },
   description:
     "Browse performance parts by vehicle line, with fitment filters and a carefully organized catalog.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "My Personal Organizer",
-    title: "My Personal Organizer",
+    siteName: "Meridian",
+    title: "Meridian",
     description:
       "Browse performance parts by vehicle line, with fitment filters and a carefully organized catalog.",
   },
   twitter: {
     card: "summary",
-    title: "My Personal Organizer",
+    title: "Meridian",
     description:
       "Browse performance parts by vehicle line, with fitment filters and a carefully organized catalog.",
   },
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 
 const themeInitializationScript = `
   try {
-    var savedTheme = localStorage.getItem("my-personal-organizer-theme-v1");
+    var savedTheme = localStorage.getItem("meridian-theme-v1");
     if (savedTheme === "light" || savedTheme === "dark") {
       document.documentElement.dataset.theme = savedTheme;
     }
@@ -61,7 +61,7 @@ const structuredData = {
     {
       "@type": "OnlineStore",
       "@id": `${getSiteUrl()}#store`,
-      name: "My Personal Organizer",
+      name: "Meridian",
       url: getSiteUrl().toString(),
       description:
         "Browse performance parts by vehicle line, with fitment filters and a carefully organized catalog.",
@@ -69,7 +69,7 @@ const structuredData = {
     {
       "@type": "WebSite",
       "@id": `${getSiteUrl()}#website`,
-      name: "My Personal Organizer",
+      name: "Meridian",
       url: getSiteUrl().toString(),
       publisher: { "@id": `${getSiteUrl()}#store` },
     },
@@ -109,7 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               fallback={
                 <header className="sticky top-0 z-40 border-b border-line bg-paper">
                   <div className="mx-auto flex h-16 max-w-7xl items-center px-6">
-                    <span className="font-display text-2xl tracking-tight">My Personal Organizer</span>
+                    <span className="font-display text-2xl tracking-tight">Meridian</span>
                   </div>
                 </header>
               }

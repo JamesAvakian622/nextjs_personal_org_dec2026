@@ -1,6 +1,5 @@
 "use client";
 
-import posthog from "posthog-js";
 import { useState } from "react";
 
 import { useCart } from "@/components/cart-provider";
@@ -24,13 +23,6 @@ export function AddToCart({
 
   function add() {
     addItem({ slug, title, price, categorySlug }, qty);
-    posthog.capture("product_added_to_cart", {
-      product_sku: slug,
-      product_category: categorySlug,
-      quantity: qty,
-      unit_price: price,
-      source: compact ? "catalog" : "product_detail",
-    });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1400);
   }

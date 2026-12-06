@@ -1,7 +1,6 @@
 "use client";
 
 import { useUser } from "@clerk/nextjs";
-import posthog from "posthog-js";
 import {
   createContext,
   useCallback,
@@ -177,37 +176,8 @@ export function useCart() {
 }
 
 export function CartAuthBridge() {
-  const { isLoaded, isSignedIn, user } = useUser();
+  const { isLoaded, isSignedIn } = useUser();
   const { setAuth } = useCart();
-  const identifiedUserId = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (!isLoaded) return;
-
-    if (!isSignedIn || !user?.id) {
-      if (identifiedUserId.current) {
-        posthog.reset();
-        identifiedUserId.current = null;
-      }
-      return;
-    }
-
-    if (identifiedUserId.current === user.id) return;
-    if (identifiedUserId.current) posthog.reset();
-
-    // Clerk's immutable user ID is the distinct ID; contact details remain person properties.
-    posthog.identify(user.id, {
-      email: user.primaryEmailAddress?.emailAddress,
-      name: user.fullName ?? undefined,
-    });
-    identifiedUserId.current = user.id;
-  }, [
-    isLoaded,
-    isSignedIn,
-    user?.id,
-    user?.primaryEmailAddress?.emailAddress,
-    user?.fullName,
-  ]);
 
   useEffect(() => {
     if (!isLoaded) return;

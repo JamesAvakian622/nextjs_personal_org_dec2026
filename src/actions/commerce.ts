@@ -1,10 +1,8 @@
 "use server";
 
-import { SeverityNumber } from "@opentelemetry/api-logs";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
-import { posthogLogger } from "../../instrumentation";
 import { readCart, placeOrderForUser, writeCart } from "@/lib/store";
 import type { CartLine } from "@/lib/types";
 
@@ -56,26 +54,8 @@ export async function placeOrderAction(formData: FormData) {
   }
 
   try {
-    const order = await placeOrderForUser(
-      session.userId,
-      session.email,
-      parseLines(parsed),
-    );
-    posthogLogger?.emit({
-      body: "Order placed",
-      severityNumber: SeverityNumber.INFO,
-      attributes: {
-        order_line_count: order.items.length,
-        order_total: order.total,
-        order_storage: order.id.startsWith("local-") ? "memory" : "mongodb",
-      },
-    });
+    await placeOrderForUser(session.userId, session.email, parseLines(parsed));
   } catch {
-    posthogLogger?.emit({
-      body: "Order placement failed",
-      severityNumber: SeverityNumber.ERROR,
-      attributes: { failure_stage: "order_persistence" },
-    });
     redirect("/cart?error=unavailable");
   }
 

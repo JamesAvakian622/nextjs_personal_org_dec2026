@@ -6,7 +6,7 @@ import { getCategories, getAllProducts } from "@/lib/store";
 
 export const metadata = {
   title: "Site map",
-  description: "Browse the My Personal Organizer storefront, catalog, policies, and project pages.",
+  description: "Browse the Meridian storefront, catalog, policies, and project pages.",
   alternates: { canonical: "/sitemap" },
 };
 
@@ -18,7 +18,7 @@ export default async function HtmlSitemapPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
-      <p className="text-xs tracking-[0.18em] text-stamp uppercase">Navigate My Personal Organizer</p>
+      <p className="text-xs tracking-[0.18em] text-stamp uppercase">Navigate Meridian</p>
       <h1 className="mt-2 font-display text-5xl">Site map</h1>
       <div className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
         <section>

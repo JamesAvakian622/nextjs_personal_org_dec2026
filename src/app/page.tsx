@@ -5,62 +5,36 @@ import { ModelIcons } from "@/components/model-icons";
 import { ProductGrid } from "@/components/product-grid";
 import { models as seedModels } from "@/lib/catalog-data";
 import { getFeaturedProducts, getModels } from "@/lib/store";
-import { sections } from "@/lib/sections-data";
 
 export default function HomePage() {
-  const rowNames = ["My Organizer", "My Cars", "My Real Estate", "My YouTube", "Professionals", "Seasons"];
-  
   return (
     <div>
       <section className="border-b border-line">
-        <div className="mx-auto max-w-7xl px-6 py-16 lg:py-4">
-          <div className="mb-12 text-center">
-            <h1 className="mt-4 font-display text-5xl leading-[1.05] text-ink sm:text-6xl">
-            My Personal Organizer
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1.4fr_1fr] lg:py-24">
+          <div>
+            <p className="text-xs tracking-[0.22em] text-stamp uppercase">Fitment desk</p>
+            <h1 className="mt-4 max-w-xl font-display text-5xl leading-[1.05] text-ink sm:text-6xl">
+              Parts, filed by the vehicle they belong to.
             </h1>
-       
-          </div>
-
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-            {rowNames.map((rowName) => {
-              const rowSections = sections.filter(s => s.name === rowName);
-              return (
-                <div key={rowName} className="flex flex-col">
-                  <h2 className="mb-4 font-display text-xl text-ink">{rowName}</h2>
-                  <div className="flex flex-col gap-3">
-                    {rowSections.map((section) => (
-                      <Link
-                        key={section.slug}
-                        href={`/sections/${section.slug}`}
-                        className="group relative flex flex-col border border-line bg-paper-2 p-4 transition-all hover:border-action hover:bg-action hover:text-on-action hover:shadow-lg"
-                      >
-                        <div className="flex h-full flex-col">
-                          <div className="mb-2 text-xs tracking-[0.16em] uppercase opacity-70 group-hover:opacity-100">
-                            {section.name}
-                          </div>
-                          <div className="font-display text-2xl leading-tight">
-                            {String(section.id).padStart(2, '0')}
-                          </div>
-                          <div className="mt-auto pt-2 text-xs leading-tight opacity-80 group-hover:opacity-100">
-                            {section.description}
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-16 bg-paper px-8 py-12 text-center">
-            <p className="text-xs tracking-[0.22em] text-stamp uppercase">Organization Hub</p>
-            <h2 className="mt-4 font-display text-5xl leading-[1.05] text-ink sm:text-6xl">
-              24 Sections Across 6 Categories
-            </h2>
-            <p className="mt-6 mx-auto max-w-2xl text-lg leading-8 text-muted">
-              Browse our complete catalog organized into 6 specialized categories. Each section contains 6 carefully curated models.
+            <p className="mt-6 max-w-lg text-lg leading-8 text-muted">
+              Open the catalog for a line, or choose a model. The grid narrows from the
+              address bar, without a reload.
             </p>
+            <Link
+              href="/catalog"
+              className="mt-8 inline-block bg-action px-5 py-3 text-sm tracking-[0.16em] text-on-action uppercase"
+            >
+              Browse the case
+            </Link>
+          </div>
+          <div className="border border-line bg-pine px-6 py-8 text-on-pine">
+            <p className="text-xs tracking-[0.18em] uppercase text-on-pine/70">Four lines</p>
+            <ul className="mt-6 space-y-4 font-display text-3xl">
+              <li>Ridge overland</li>
+              <li>Sable coupe</li>
+              <li>Metro EV</li>
+              <li>Track spec</li>
+            </ul>
           </div>
         </div>
       </section>

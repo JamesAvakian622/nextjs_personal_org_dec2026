@@ -2,7 +2,7 @@ import { SignUp } from "@clerk/nextjs";
 
 export const metadata = {
   title: "Create account",
-  description: "Create a My Personal Organizer account to manage your cart and orders.",
+  description: "Create a Meridian account to manage your cart and orders.",
   alternates: { canonical: "/sign-up" },
   robots: { index: false, follow: false },
 };

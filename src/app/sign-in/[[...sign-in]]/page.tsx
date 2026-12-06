@@ -2,7 +2,7 @@ import { SignIn } from "@clerk/nextjs";
 
 export const metadata = {
   title: "Sign in",
-  description: "Sign in to your My Personal Organizer account.",
+  description: "Sign in to your Meridian account.",
   alternates: { canonical: "/sign-in" },
   robots: { index: false, follow: false },
 };

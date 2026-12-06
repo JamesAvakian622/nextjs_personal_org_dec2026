@@ -4,7 +4,7 @@ import { getSkills } from "@/lib/skills";
 
 export const metadata = {
   title: "Skills",
-  description: "Technologies and skills represented in the My Personal Organizer storefront project.",
+  description: "Technologies and skills represented in the Meridian storefront project.",
   alternates: { canonical: "/skills" },
 };
 
@@ -17,7 +17,7 @@ export default async function SkillsPage() {
       <p className="text-xs tracking-[0.18em] text-stamp uppercase">Skills in practice</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <h1 className="font-display text-5xl">Information Technology Comnpnoents</h1>
+          <h1 className="font-display text-5xl">Tools behind the storefront</h1>
           <p className="mt-4 max-w-2xl leading-7 text-muted">
             A snapshot of the skills used over the past month to build this
             storefront. The list is editable by an administrator.

@@ -2,7 +2,6 @@
 
 import { Show } from "@clerk/nextjs";
 import Link from "next/link";
-import posthog from "posthog-js";
 
 import { placeOrderAction } from "@/actions/commerce";
 import { useCart } from "@/components/cart-provider";
@@ -16,27 +15,6 @@ const errors: Record<string, string> = {
 export function CartView({ error }: { error?: string }) {
   const { items, setQty, remove, subtotal, ready } = useCart();
   const message = error ? errors[error] : undefined;
-
-  function updateQuantity(slug: string, quantity: number) {
-    setQty(slug, quantity);
-    posthog.capture("cart_item_quantity_changed", {
-      product_sku: slug,
-      quantity: Math.min(10, quantity),
-    });
-  }
-
-  function removeItem(slug: string) {
-    remove(slug);
-    posthog.capture("cart_item_removed", { product_sku: slug });
-  }
-
-  function submitOrder() {
-    posthog.capture("order_submitted", {
-      cart_line_count: items.length,
-      cart_unit_count: items.reduce((count, item) => count + item.qty, 0),
-      subtotal,
-    });
-  }
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-10">
@@ -72,11 +50,11 @@ export function CartView({ error }: { error?: string }) {
                   min={1}
                   max={10}
                   value={item.qty}
-                  onChange={(event) => updateQuantity(item.slug, Number(event.target.value) || 1)}
+                  onChange={(event) => setQty(item.slug, Number(event.target.value) || 1)}
                   className="w-16 border border-line bg-paper px-2 py-2 text-sm"
                 />
                 <p className="w-24 text-right text-sm">{formatMoney(item.price * item.qty)}</p>
-                <button type="button" onClick={() => removeItem(item.slug)} className="text-xs uppercase tracking-wide text-muted">
+                <button type="button" onClick={() => remove(item.slug)} className="text-xs uppercase tracking-wide text-muted">
                   Remove
                 </button>
               </li>
@@ -95,7 +73,7 @@ export function CartView({ error }: { error?: string }) {
             </Link>
           </Show>
           <Show when="signed-in">
-            <form action={placeOrderAction} onSubmit={submitOrder} className="mt-6">
+            <form action={placeOrderAction} className="mt-6">
               <input
                 type="hidden"
                 name="items"
