@@ -241,6 +241,7 @@ function asAppointment(doc: Appointment & { notes?: string }): Appointment {
     date,
     startAt: doc.startAt,
     endAt: doc.endAt,
+    url: doc.url || undefined,
     relatedPageSlug: doc.relatedPageSlug,
   };
 }
@@ -251,6 +252,7 @@ export function buildAppointment(input: {
   title: string;
   description: string;
   date: string;
+  url?: string;
   relatedPageSlug?: string;
 }): Appointment {
   const [year, month, day] = input.date.split("-").map(Number);
@@ -264,6 +266,7 @@ export function buildAppointment(input: {
     date: input.date,
     startAt: start.toISOString(),
     endAt: end.toISOString(),
+    url: input.url || undefined,
     relatedPageSlug: input.relatedPageSlug || undefined,
   };
 }

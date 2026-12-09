@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { CatalogLinkButtonGrid } from "@/components/catalog-link-button-grid";
 import { CategoryGrid } from "@/components/category-grid";
 import { ModelIcons } from "@/components/model-icons";
 import { ProductGrid } from "@/components/product-grid";
@@ -11,38 +12,43 @@ export default function HomePage() {
   return (
     <div>
       <section className="border-b border-line">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1.4fr_1fr] lg:py-24">
-          <div>
-            <p className="text-xs tracking-[0.22em] text-stamp uppercase">Fitment desk</p>
-            <h1 className="mt-4 max-w-xl font-display text-5xl leading-[1.05] text-ink sm:text-6xl">
-              Parts, filed by the vehicle they belong to.
+        <div className="mx-auto max-w-7xl px-6 py-8 lg:py-8">
+          <div className="max-w-3xl">
+            <p className="text-xs tracking-[0.22em] text-stamp uppercase">My Personal Organizer</p>
+            <h1 className="mt-4 font-display text-5xl  leading-[1.05] text-ink sm:text-6xl">
+              My Favorite Information
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-8 text-muted">
-              Open a subject from the grid, browse the catalog, or jump to the site map.
+              Buttons mirror Catalog topics. Hover to activate, then open the matching page.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/catalog"
-                className="inline-block bg-action px-5 py-3 text-sm tracking-[0.16em] text-on-action uppercase"
+                className="inline-block bg-action px-5 py-3 text-sm font-bold tracking-[0.16em] text-on-action uppercase"
               >
-                Browse the case
+                Open Catalog
               </Link>
               <Link
                 href="/sitemap"
-                className="inline-block border border-line px-5 py-3 text-sm tracking-[0.16em] uppercase hover:border-ink"
+                className="inline-block border border-line px-5 py-3 text-sm font-bold tracking-[0.16em] uppercase hover:border-action hover:bg-action hover:text-on-action"
               >
                 Site map
               </Link>
             </div>
           </div>
-          <div className="border border-line bg-pine px-6 py-8 text-on-pine">
-            <p className="text-xs tracking-[0.18em] uppercase text-on-pine/70">Four lines</p>
-            <ul className="mt-6 space-y-4 font-display text-3xl">
-              <li>Ridge overland</li>
-              <li>Sable coupe</li>
-              <li>Metro EV</li>
-              <li>Track spec</li>
-            </ul>
+          <div className="mt-12">
+            <p className="mb-4 text-xs tracking-[0.18em] text-stamp uppercase">
+              Catalog button grid
+            </p>
+            <Suspense
+              fallback={
+                <CatalogLinkButtonGrid
+                  links={seedCategories.flatMap((category) => category.subcategories)}
+                />
+              }
+            >
+              <HomeCatalogLinks />
+            </Suspense>
           </div>
         </div>
       </section>
@@ -81,6 +87,15 @@ export default function HomePage() {
       </section>
     </div>
   );
+}
+
+async function HomeCatalogLinks() {
+  const categories = await getCategories();
+  const links = [...categories]
+    .sort((a, b) => a.order - b.order)
+    .flatMap((category) => category.subcategories);
+
+  return <CatalogLinkButtonGrid links={links} />;
 }
 
 async function HomeCategories() {

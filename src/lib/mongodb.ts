@@ -292,6 +292,7 @@ const appointmentValidator: Document = {
       date: { bsonType: "string" },
       startAt: { bsonType: "string" },
       endAt: { bsonType: "string" },
+      url: { bsonType: ["string", "null"] },
       relatedPageSlug: { bsonType: ["string", "null"] },
     },
   },

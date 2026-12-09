@@ -46,7 +46,7 @@ export default async function TopicPage({
   const month = now.getMonth() + 1;
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-10">
+    <div className="mx-auto max-w-7xl px-6 pt-4 pb-10">
       <p className="text-sm text-muted">
         <Link href="/" className="hover:text-ink">
           Home
@@ -66,19 +66,6 @@ export default async function TopicPage({
       </p>
       <h1 className="mt-2 font-display text-5xl">{page.title}</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted">{page.description}</p>
-
-      <section className="mt-10 border border-line px-5 py-6">
-        <p className="text-xs tracking-[0.18em] text-brass uppercase">Client prompt</p>
-        <p className="mt-3 font-display text-2xl leading-snug text-ink">
-          {page.clientPrompt}
-        </p>
-        <p className="mt-2 text-xs text-muted">Page title stored as: {page.pageTitle}</p>
-      </section>
-
-      <section className="mt-8">
-        <h2 className="font-display text-3xl">Page detail</h2>
-        <p className="mt-4 max-w-3xl text-base leading-8 text-muted">{page.detail}</p>
-      </section>
 
       <div className="mt-10">
         <RelatedTextWindow

@@ -39,4 +39,10 @@ Dec 6
 -My Design choices, personally, created titles to menus and pages
 Account for slug info across the project. On all these pages add a month showing annual calendar button to it per page of information, provide calendar appointments by two separate Home and Business calendars, 
 -Seeded MongoDB database for storage.
--Calendars need database stored notes and information, text prompt for Title, Description and Date per day on calendar reference to Appoints field to the right side column. We need related text storage and display per page of related data text to store by client addressable window for page display.
+-Add Calendars need database stored notes and information, text prompt for Title, Description and Date per day on calendar reference to Appoints field to the right side column. We need related text storage and display per page of related data text to store by client addressable window for page display.
+
+Dec 8, 
+-On the index page, add a grid of buttons based on the links shown in the Catalog page. make them hover with an active color to open . on each coluimn on the Catalog page the last link should be a Column map of the same info shown as a grid of buttons for easy access per column.
+-when the catalog is open make each llink hover active, make all the links font bold.
+-Modify each detail page. 
+-Update the Calendar to display 'per day' notes with active url.

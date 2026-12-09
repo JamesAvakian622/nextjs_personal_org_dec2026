@@ -119,6 +119,7 @@ export type Appointment = {
   date: string;
   startAt: string;
   endAt: string;
+  url?: string;
   relatedPageSlug?: string;
 };
 

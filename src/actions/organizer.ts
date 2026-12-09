@@ -24,6 +24,32 @@ function readDate(value: FormDataEntryValue | null) {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
 }
 
+function normalizeStoredUrl(value: FormDataEntryValue | null): string | null | undefined {
+  const raw = String(value ?? "").trim();
+  if (!raw) return undefined;
+  if (raw.length > 2000) return null;
+
+  if (raw.startsWith("/")) return raw;
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      new URL(raw);
+      return raw;
+    } catch {
+      return null;
+    }
+  }
+  if (/^[\w.-]+\.[a-z]{2,}([/:?#].*)?$/i.test(raw)) {
+    const withProtocol = `https://${raw}`;
+    try {
+      new URL(withProtocol);
+      return withProtocol;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 export async function saveAppointmentAction(
   _previous: OrganizerActionState,
   formData: FormData,
@@ -32,17 +58,24 @@ export async function saveAppointmentAction(
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
   const date = readDate(formData.get("date"));
+  const url = normalizeStoredUrl(formData.get("url"));
   const relatedPageSlug = String(formData.get("relatedPageSlug") ?? "").trim();
   const id = String(formData.get("id") ?? "").trim() || undefined;
 
   if (!calendar || !date || title.length < 1 || title.length > 120) {
     return {
-      message: "Enter a title and date for the appointment.",
+      message: "Enter a title and date for the note.",
       success: false,
     };
   }
   if (description.length > 2000) {
-    return { message: "Description is too long.", success: false };
+    return { message: "Notes text is too long.", success: false };
+  }
+  if (url === null) {
+    return {
+      message: "Enter a valid URL (https://… or a site path like /topics/notes).",
+      success: false,
+    };
   }
 
   const appointment = buildAppointment({
@@ -51,6 +84,7 @@ export async function saveAppointmentAction(
     title,
     description,
     date,
+    url,
     relatedPageSlug: relatedPageSlug || undefined,
   });
   await saveAppointment(appointment);
@@ -59,7 +93,7 @@ export async function saveAppointmentAction(
   if (relatedPageSlug) revalidatePath(`/topics/${relatedPageSlug}`);
   revalidatePath("/topics", "layout");
 
-  return { message: "Appointment saved.", success: true };
+  return { message: "Note saved.", success: true };
 }
 
 export async function deleteAppointmentAction(
